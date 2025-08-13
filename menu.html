@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu & Offers</title>
+    <link rel="stylesheet" href="index.css" />
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <i class='bx bxs-pizza'></i> Food Dashboard
+        </div>
+        <div class="cart">
+            <i class='bx bx-cart'></i>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="menu-offers">
+            <h2>Menu & Offers</h2>
+            <div class="menu-cards">
+                <!-- Static Cards -->
+                <!-- <div class="card">
+                    <img src="https://static.vecteezy.com/system/resources/previews/000/964/198/non_2x/fast-food-meal-set-vector.jpg"
+                        alt="Burger Meal">
+                    <h3>Burger Meal</h3>
+                    <p>₹250</p>
+                    <button class="order-btn"
+                        onclick="addToCart('Burger Meal', 250, 'https://static.vecteezy.com/system/resources/previews/000/964/198/non_2x/fast-food-meal-set-vector.jpg')">Order
+                        Now</button>
+                </div> -->
+
+                <!-- <div class="card">
+                    <img src="https://static.vecteezy.com/system/resources/previews/000/964/198/non_2x/fast-food-meal-set-vector.jpg"
+                        alt="Pizza Combo">
+                    <h3>Pizza Combo</h3>
+                    <p>₹400</p>
+                    <button class="order-btn"
+                        onclick="addToCart('Pizza Combo', 400, 'https://static.vecteezy.com/system/resources/previews/000/964/198/non_2x/fast-food-meal-set-vector.jpg')">Order
+                        Now</button>
+                </div> -->
+
+                <!-- <div class="card">
+                    <img src="https://saiinstitutes.in/wp-content/uploads/2024/02/1697209115199.jpeg"
+                        alt="Special Meal">
+                    <h3>Special Meal</h3>
+                    <p>₹500</p>
+                    <button class="order-btn"
+                        onclick="addToCart('Special Meal', 500, 'https://saiinstitutes.in/wp-content/uploads/2024/02/1697209115199.jpeg')">Order
+                        Now</button>
+                </div>
+            </div> -->
+
+            <!-- 🔻 Menu items from CSV will be inserted here -->
+            <div id="menu-container" class="menu-cards"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="copyright">
+            &copy; 2024 Food. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- 🛒 Cart Functionality -->
+    <script>
+        function addToCart(name, price, img) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push({ name, price, img });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${name} added to cart!`);
+            setTimeout(() => {
+                window.location.href = "cart.html";
+            }, 3000);
+        }
+
+        function showToast(message) {
+            const toast = document.createElement("div");
+            toast.classList.add("toast");
+            toast.innerText = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+        }
+    </script>
+
+    📊 PapaParse & CSV Loader
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script>
+    fetch('Balaji Fast Food Sales.csv')
+        .then(response => response.text())
+        .then(csv => {
+            Papa.parse(csv, {
+                header: true,
+                dynamicTyping: true,
+                complete: function (results) {
+                    console.log(results.data);  // Optional: Debug in console
+                    displayMenuItems(results.data);
+                }
+            });
+        });
+
+    function getImageForItem(name) {
+        const images = {
+            "Aalopuri": "https://i.imgur.com/yfRI1Df.jpg",
+            "Vadapav": "https://i.imgur.com/52VkaAf.jpg",
+            "Sugarcane juice": "https://i.imgur.com/Xbm1Tfa.jpg",
+            "Panipuri": "https://i.imgur.com/Iw1X5Uw.jpg",
+            "Frankie": "https://i.imgur.com/Rhz7YCI.jpg",
+            "Sandwich": "https://i.imgur.com/10lofsf.jpg",
+            "Cold coffee": "https://i.imgur.com/3vTrb9r.jpg"
+        };
+        return images[name] || "https://via.placeholder.com/150";
+    }
+
+    function displayMenuItems(menuItems) {
+        const container = document.getElementById('menu-container');
+        container.innerHTML = ''; // Clear previous content
+
+        const seenItems = new Set();
+
+        menuItems.forEach(item => {
+            if (!item.item_name || seenItems.has(item.item_name)) return;
+            seenItems.add(item.item_name);
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${getImageForItem(item.item_name)}" alt="${item.item_name}">
+                <h3>${item.item_name}</h3>
+                <p>₹${item.item_price}</p>
+                <button class="order-btn" onclick="addToCart('${item.item_name}', ${item.item_price}, '${getImageForItem(item.item_name)}')">Order Now</button>
+            `;
+            container.appendChild(card);
+        });
+    }
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Signup</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: none;
+      color: #aaa;
+      font-weight: bold;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tabs button.active {
+      color: #00f3ff;
+      border-color: #00f3ff;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button.submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #00f3ff, #00ff9d);
+      border: none;
+      color: black;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .switch {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .switch button {
+      background: none;
+      border: none;
+      color: #00f3ff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="tabs">
+      <button id="loginTab" class="active">Login</button>
+      <button id="signupTab">Signup</button>
+    </div>
+
+    <h2 id="formTitle">Login</h2>
+
+    <form id="authForm">
+      <div id="fullNameGroup" style="display: none;">
+        <label>Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" />
+      </div>
+
+      <label>Email</label>
+      <input type="email" id="email" required placeholder="Enter email" />
+
+      <label>Password</label>
+      <input type="password" id="password" required placeholder="Enter password" />
+
+      <div id="confirmPasswordGroup" style="display: none;">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password" />
+      </div>
+
+      <button type="submit" class="submit-btn">Login</button>
+    </form>
+
+    <div class="switch">
+      <span id="switchText">Don't have an account?</span>
+      <button id="switchBtn">Sign up</button>
+    </div>
+  </div>
+
+  <script>
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const formTitle = document.getElementById('formTitle');
+    const authForm = document.getElementById('authForm');
+    const fullNameGroup = document.getElementById('fullNameGroup');
+    const confirmPasswordGroup = document.getElementById('confirmPasswordGroup');
+    const switchBtn = document.getElementById('switchBtn');
+    const switchText = document.getElementById('switchText');
+    const submitBtn = document.querySelector('.submit-btn');
+
+    let isLogin = true;
+
+    function updateForm() {
+      isLogin = !isLogin;
+      loginTab.classList.toggle('active', isLogin);
+      signupTab.classList.toggle('active', !isLogin);
+      formTitle.innerText = isLogin ? 'Login' : 'Sign Up';
+      fullNameGroup.style.display = isLogin ? 'none' : 'block';
+      confirmPasswordGroup.style.display = isLogin ? 'none' : 'block';
+      submitBtn.innerText = isLogin ? 'Login' : 'Sign Up';
+      switchText.innerText = isLogin ? "Don't have an account?" : 'Already have an account?';
+      switchBtn.innerText = isLogin ? 'Sign up' : 'Login';
+    }
+
+    loginTab.addEventListener('click', () => {
+      if (!isLogin) updateForm();
+    });
+
+    signupTab.addEventListener('click', () => {
+      if (isLogin) updateForm();
+    });
+
+    switchBtn.addEventListener('click', updateForm);
+
+    authForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+      const fullName = document.getElementById('fullName').value.trim();
+
+      const dummy = {
+        email: 'test@gmail.com',
+        password: 'pass@123',
+      };
+
+      if (isLogin) {
+  if (email === dummy.email && password === dummy.password) {
+    alert('Logged in successfully!');
+    localStorage.setItem('user', JSON.stringify({ name: 'Test User', email }));
+    window.location.href = 'dashboard.html'; // redirect
+  } else {
+    alert('Invalid credentials!');
+  }
+} else {
+  if (!email || !password || !confirmPassword || !fullName) {
+    alert('Please fill all fields!');
+  } else if (password !== confirmPassword) {
+    alert('Passwords do not match!');
+  } else {
+    alert('Account created successfully!');
+    localStorage.setItem('user', JSON.stringify({ name: fullName, email }));
+    window.location.href = 'dashboard.html'; // redirect
+  }
+}
+
+    });
+  </script>
+
+</body>
+</html>

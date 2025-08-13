@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    .cart-container {
+      max-width: 800px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .cart-item-info {
+      flex: 1;
+      margin-left: 20px;
+      text-align: left;
+    }
+    .checkout-btn {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: background-color 0.3s;
+    }
+    .checkout-btn:hover {
+      background-color: #e60000;
+    }
+    .total-price {
+      font-size: 22px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    /* Toast Notification Styles */
+.toast {
+  visibility: hidden;
+  min-width: 250px;
+  margin-left: -125px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 2px;
+  padding: 16px;
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: 30px;
+  font-size: 17px;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.toast.show {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <i class='bx bxs-pizza'></i> Food Dashboard
+    </div>
+  </header>
+
+  <main>
+    <div class="cart-container">
+      <h2>Your Cart</h2>
+      <div id="cart-items"></div>
+      <div class="total-price" id="total-price"></div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="copyright">
+      &copy; 2024 Food. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function loadCart() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartItemsDiv = document.getElementById('cart-items');
+  const totalPriceDiv = document.getElementById('total-price');
+  cartItemsDiv.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price;
+    cartItemsDiv.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.image}" alt="${item.name}">
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <p>₹${item.price}</p>
+        </div>
+        <button onclick="removeItem(${index})" style="background:none; border:none; font-size:22px; color:red; cursor:pointer;">
+          🗑️
+        </button>
+      </div>
+    `;
+  });
+
+  totalPriceDiv.innerText = "Total: ₹" + total;
+}
+
+function removeItem(index) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const removedItem = cart[index];  // Save the item that was removed
+  cart.splice(index, 1); // Remove item by index
+  localStorage.setItem('cart', JSON.stringify(cart));
+  loadCart(); // Refresh cart items
+
+  showToast(`${removedItem.name} has been removed from your cart!`);
+}
+
+// Toast function to display the message
+function showToast(message) {
+  const toast = document.createElement("div");
+  toast.classList.add("toast");
+  toast.innerText = message;
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add("show");
+  }, 100);
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => {
+      toast.remove(); // Remove the toast from DOM after it disappears
+    }, 500);
+  }, 3000);
+}
+
+function checkout() {
+  localStorage.removeItem('cart');
+  alert("Thank you for your order! 🍔🍕🍟");
+  window.location.href = "dashboard.html"; // Back to home
+}
+
+loadCart();
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+          <i class='bx bxs-pizza'></i> Food Dashboard
+        </div>
+        <div class="cart">
+          <i class='bx bx-cart'></i>
+          <span id="cart-count">0</span>
+        </div>
+      </header>
+      
+
+    <main>
+        <section class="dashboard">
+            <h1>Welcome to the Food Dashboard</h1>
+            <div class="dashboard-links">
+                <a href="index.html" class="dashboard-item">
+                    <i class='bx bx-home'></i>
+                    <span>Home</span>
+                </a>
+                <a href="menu.html" class="dashboard-item">
+                    <i class='bx bx-menu'></i>
+                    <span>Menu & Offers</span>
+                </a>
+                <a href="aboutus.html" class="dashboard-item">
+                    <i class='bx bx-info-circle'></i>
+                    <span>About Us</span>
+                </a>
+                <a href="login.html" class="dashboard-item">
+                    <i class='bx bx-user'></i>
+                    <span>Login</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>It's not just Food, It's an Experience.</h1>
+                <p>Welcome to Food, where passion for food meets excellence in service.</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://img.freepik.com/free-photo/grilled-beef-burger-with-fries-cheese-tomato-generative-ai_188544-8466.jpg" alt="Burger Image">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="copyright">
+            &copy; 2024 Food. All Rights Reserved.
+        </div>
+    </footer>
+    <script>
+        function updateCartCount() {
+          const cart = JSON.parse(localStorage.getItem('cart')) || [];
+          document.getElementById('cart-count').innerText = cart.length;
+        }
+    
+        function addToCart(name, price, image) {
+          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+          cart.push({ name, price, image });
+          localStorage.setItem('cart', JSON.stringify(cart));
+          updateCartCount();
+          alert(name + " added to cart!");
+        }
+    
+        updateCartCount();
+      </script>
+      <script>
+  // Check if user is logged in
+  const user = JSON.parse(localStorage.getItem('user'));
+
+  const dashboardSection = document.querySelector('.dashboard');
+  const loginLink = document.querySelector('.dashboard-item[href="login.html"]');
+
+  if (!user) {
+    alert("Please log in to access the dashboard.");
+    window.location.href = "auth.html";
+  } else {
+    // Update the welcome heading
+    const welcomeHeading = dashboardSection.querySelector("h1");
+    welcomeHeading.innerText = `Welcome, ${user.name}`;
+
+    // Change login to logout
+    loginLink.innerHTML = "<i class='bx bx-log-out'></i><span>Logout</span>";
+    loginLink.href = "#";
+    loginLink.addEventListener("click", function () {
+      localStorage.removeItem("user");
+      alert("Logged out successfully!");
+      window.location.href = "auth.html";
+    });
+  }
+
+  updateCartCount(); // call this as cart still works
+</script>
+
+</body>
+</html>

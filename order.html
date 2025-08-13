@@ -1,0 +1,95 @@
+<!-- Orders Section -->
+<div id="ordersSection" class="content-section" style="display:none;">
+  <h2>Recent Orders</h2>
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer Name</th>
+        <th>Contact</th>
+        <th>Order Details</th>
+        <th>Total Price</th>
+        <th>Order Time</th>
+      </tr>
+    </thead>
+    <tbody id="ordersTableBody">
+      <!-- Orders will load here -->
+    </tbody>
+  </table>
+</div>
+
+<style>
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.orders-table th, .orders-table td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.orders-table th {
+  background: #ff6f3c;
+  color: white;
+}
+
+.orders-table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.orders-table tr:hover {
+  background: #ffe1d6;
+}
+</style>
+
+<script>
+// Dummy data for testing
+const orders = [
+  {
+    id: "ORD001",
+    name: "John Doe",
+    contact: "john@example.com",
+    details: "2x Cheeseburger, 1x Fries",
+    price: "$15.50",
+    time: "2025-08-11 14:32"
+  },
+  {
+    id: "ORD002",
+    name: "Sarah Lee",
+    contact: "sarah@example.com",
+    details: "1x Pizza, 2x Coke",
+    price: "$22.00",
+    time: "2025-08-11 15:05"
+  }
+];
+
+// Function to render orders
+function renderOrders() {
+  const tableBody = document.getElementById("ordersTableBody");
+  tableBody.innerHTML = "";
+  orders.forEach(order => {
+    tableBody.innerHTML += `
+      <tr>
+        <td>${order.id}</td>
+        <td>${order.name}</td>
+        <td>${order.contact}</td>
+        <td>${order.details}</td>
+        <td>${order.price}</td>
+        <td>${order.time}</td>
+      </tr>
+    `;
+  });
+}
+
+// Sidebar click handler
+document.getElementById("ordersBtn").addEventListener("click", () => {
+  document.querySelectorAll(".content-section").forEach(sec => sec.style.display = "none");
+  document.getElementById("ordersSection").style.display = "block";
+  renderOrders();
+});
+</script>
